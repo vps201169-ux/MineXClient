@@ -3,258 +3,770 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MineX Client</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MineX Client | Gaming Platform</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root{
+ --bg:#080912;--panel:#111321;--panel2:#171a2b;
+ --text:#f5f4ff;--muted:#9093aa;--border:#ffffff13;
+ --accent:#a855f7;--accent2:#673de6;
+ --glow:#a855f733;--green:#39dfa0;--red:#ff627d;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- background:#080812;color:white;font-family:Poppins,sans-serif;
- min-height:100vh;overflow-x:hidden;
+ background:var(--bg);color:var(--text);font-family:Inter,sans-serif;
+ min-height:100vh;transition:.25s;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;
- background:radial-gradient(circle at 75% 15%,#7515a52c,transparent 35%),
- radial-gradient(circle at 15% 80%,#1535b72c,transparent 40%);
- z-index:-1
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(ellipse at 75% 0%,var(--glow),transparent 40%),
+ radial-gradient(ellipse at 5% 85%,#2638a51c,transparent 40%);
 }
-header{
- height:75px;display:flex;align-items:center;justify-content:space-between;
- padding:0 6%;border-bottom:1px solid #ffffff12;
- background:#090913dc;position:sticky;top:0;z-index:10;
- backdrop-filter:blur(20px)
+body.light{
+ --bg:#f1eff9;--panel:#fff;--panel2:#f1effa;
+ --text:#19152b;--muted:#74718a;--border:#24154b18;
+ --glow:#a855f718;
 }
-.logo{font:800 23px Orbitron;color:#bd72ff}
-.logo span{color:white}
-nav{display:flex;gap:25px}
-nav a{color:#aaa;text-decoration:none;font-size:13px;cursor:pointer}
-nav a:hover{color:#d49aff}
-.profile{background:#171526;padding:10px 17px;border-radius:12px;font-size:12px}
-.container{max-width:1200px;margin:auto;padding:40px 25px}
-.welcome{font:600 26px Orbitron}
-.sub{color:#888;font-size:13px;margin-top:10px}
-.hero{
- margin-top:30px;border:1px solid #ffffff18;border-radius:24px;
- min-height:300px;padding:45px;
- background:linear-gradient(110deg,#25113e,#101329 65%,#17102c);
- position:relative;overflow:hidden;
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;flex-shrink:0;background:var(--panel);
+ border-right:1px solid var(--border);padding:24px 16px;
+ position:fixed;inset:0 auto 0 0;z-index:20;overflow-y:auto;
 }
-.hero:after{content:"✦";position:absolute;right:10%;top:10px;
- font-size:200px;color:#ffffff09}
-.tag{color:#d39aff;font-size:11px;letter-spacing:3px}
-.hero h1{font:800 42px Orbitron;margin:18px 0}
-.hero p{color:#aaa;font-size:13px;max-width:450px}
-button{
- cursor:pointer;border:0;border-radius:10px;padding:13px 23px;
- background:linear-gradient(100deg,#8d36e9,#bd58ff);
- color:white;font-weight:600;margin-top:22px;
+.logo{
+ font:800 22px Orbitron;color:var(--accent);
+ padding:8px 12px 30px;letter-spacing:1px
 }
-button:hover{filter:brightness(1.2)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
-.card{
- background:#12121f;border:1px solid #ffffff12;border-radius:17px;
- padding:23px;transition:.2s
+.logo span{color:var(--text)}
+.logo small{display:block;font:10px Inter;color:var(--muted);margin-top:7px}
+.navlabel{font-size:10px;color:var(--muted);letter-spacing:2px;padding:15px 12px 8px}
+.nav{
+ width:100%;display:flex;align-items:center;gap:12px;
+ border:0;background:transparent;color:var(--muted);
+ padding:12px;border-radius:10px;text-align:left;margin:3px 0;
+ font-size:13px;transition:.2s
 }
-.card:hover{border-color:#a855f766;transform:translateY(-3px)}
-.icon{font-size:28px;margin-bottom:15px}
-.card h3{font-size:15px;margin-bottom:8px}
-.card p{font-size:12px;color:#888;line-height:1.7}
-.section{margin-top:45px}
-.section h2{font:600 19px Orbitron}
-.section small{color:#777}
-.playbox{
- margin-top:25px;background:#11111e;border:1px solid #ffffff15;
- border-radius:18px;padding:25px;display:flex;justify-content:space-between;
- align-items:center;gap:20px;flex-wrap:wrap
+.nav:hover,.nav.active{background:var(--glow);color:var(--text)}
+.nav.active{border-left:3px solid var(--accent)}
+.nav .ico{width:20px;font-size:16px}
+.sidebar-bottom{margin-top:25px;border-top:1px solid var(--border);padding-top:18px}
+.main{margin-left:245px;width:calc(100% - 245px);min-width:0}
+.topbar{
+ height:72px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;background:var(--panel);position:sticky;top:0;z-index:10
 }
-.playbox select,.field{
- background:#1b1b2b;border:1px solid #333044;color:white;
- padding:12px;border-radius:9px
+.top-left{display:flex;align-items:center;gap:15px}
+.top-title{font-weight:700;font-size:14px}
+.top-right{display:flex;align-items:center;gap:10px}
+.topbtn{
+ background:var(--panel2);color:var(--text);border:1px solid var(--border);
+ border-radius:10px;padding:10px 13px
 }
-.play{font:700 15px Orbitron;padding:16px 45px}
-.page{display:none}
+.avatar{
+ width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--accent),#3154d9);font-weight:800
+}
+.content{padding:30px;max-width:1500px;margin:auto}
+.page{display:none;animation:fade .25s}
 .page.active{display:block}
-.cosmetic{
- text-align:center;min-height:170px;display:flex;flex-direction:column;
- justify-content:center;align-items:center
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4{letter-spacing:-.5px}
+.heading{font:700 24px Orbitron;margin-bottom:8px}
+.subtitle{font-size:13px;color:var(--muted);line-height:1.7}
+.hero{
+ padding:38px;border:1px solid var(--border);border-radius:22px;
+ background:linear-gradient(110deg,#28134a,#11152b 65%,#251342);
+ position:relative;overflow:hidden;margin-top:25px;
 }
-.cosmetic .icon{font-size:42px}
+.hero:after{content:"✦";position:absolute;right:7%;top:-50px;font-size:230px;color:#ffffff0c}
+.hero-tag{font-size:10px;letter-spacing:3px;color:#d4a3ff}
+.hero h1{font:800 clamp(27px,4vw,45px) Orbitron;margin:18px 0}
+.hero p{color:#c0bad0;font-size:13px;max-width:520px;line-height:1.8}
+.btn{
+ border:0;border-radius:10px;padding:12px 18px;
+ background:linear-gradient(110deg,var(--accent2),var(--accent));
+ color:white;font-size:12px;font-weight:700;transition:.2s
+}
+.btn:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border);color:var(--text)}
+.btn.danger{background:#6b2339}
+.btn.small{padding:8px 12px}
+.btn.full{width:100%;margin-top:15px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.section{margin-top:32px}
+.section-title{font-size:16px;font-weight:700;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:16px;padding:20px;min-width:0;transition:.2s
+}
+.card:hover{border-color:var(--accent)}
+.stat{font-size:27px;font-weight:800;margin:13px 0 5px}
+.statlabel{font-size:11px;color:var(--muted)}
+.staticon{font-size:21px}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:var(--glow);color:var(--accent);font-size:10px;font-weight:700
+}
+.green{color:var(--green)}.muted{color:var(--muted)}
+.field,select,textarea{
+ width:100%;background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);padding:12px;border-radius:9px;
+ outline:none;margin-top:8px;font-size:13px
+}
+textarea{min-height:115px;resize:vertical}
+label{font-size:12px;color:var(--muted);display:block;margin-top:15px}
+.field:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.playbox{
+ margin-top:18px;padding:22px;background:var(--panel);
+ border:1px solid var(--border);border-radius:16px
+}
+.playbox select{max-width:330px}
+.itemicon{font-size:35px;margin-bottom:14px}
+.itemcard{text-align:center}
+.itemcard h3{font-size:14px}
+.itemcard p{font-size:11px;color:var(--muted);margin-top:7px}
+.itemcard .btn{margin-top:14px}
+.price{font:700 27px Orbitron;margin:17px 0 8px}
+.price small{font:12px Inter;color:var(--muted)}
+.features{list-style:none;margin:20px 0}
+.features li{font-size:12px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border)}
+.features li:before{content:"✓";color:var(--green);margin-right:9px}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 30px var(--glow)}
 .modrow{
  display:flex;justify-content:space-between;align-items:center;
- border-bottom:1px solid #ffffff12;padding:16px 0;font-size:13px
+ padding:14px 0;border-bottom:1px solid var(--border);font-size:13px
 }
-input[type=checkbox]{accent-color:#b15aff;width:18px;height:18px}
-input[type=text],input[type=password]{
- width:100%;background:#1b1b2b;color:white;padding:12px;
- border:1px solid #353044;border-radius:9px;margin:10px 0
+.toggle{width:38px;height:21px;accent-color:var(--accent);cursor:pointer}
+.cosimg{
+ height:115px;border-radius:12px;background:linear-gradient(135deg,#35204e,#151c38);
+ display:grid;place-items:center;font-size:55px;margin-bottom:15px
 }
-footer{text-align:center;color:#555;padding:40px;font-size:11px}
-@media(max-width:700px){
- nav{gap:10px}nav a{font-size:10px}
- .grid{grid-template-columns:1fr 1fr}
- .hero{padding:28px}.hero h1{font-size:27px}
+.bar{height:7px;background:var(--panel2);border-radius:10px;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#35d6e4)}
+.feedback-list{display:grid;gap:12px;margin-top:20px}
+.feedback-entry{background:var(--panel2);padding:14px;border-radius:10px;font-size:12px}
+.feedback-entry p{color:var(--muted);margin-top:7px}
+.notice{
+ padding:14px;border:1px solid var(--border);border-radius:12px;
+ background:var(--panel2);font-size:12px;color:var(--muted);line-height:1.7
+}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.mobile-menu{display:none}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:10px}
+@media(max-width:1000px){
+ .grid.four{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:block}
+ .content{padding:20px 14px}
+ .topbar{padding:0 15px}
+ .grid,.grid.two,.grid.four{grid-template-columns:1fr}
+ .hero{padding:25px}
 }
 </style>
 </head>
 <body>
+<div class="app">
 
-<header>
- <div class="logo">MINE<span>X</span></div>
- <nav>
-  <a onclick="show('home')">Home</a>
-  <a onclick="show('mods')">Mods</a>
-  <a onclick="show('cosmetics')">Cosmetics</a>
-  <a onclick="show('admin')">Admin</a>
- </nav>
- <div class="profile">👤 PLAYER</div>
+<aside class="sidebar" id="sidebar">
+ <div class="logo">MINE<span>X</span><small>ULTIMATE GAMING CLIENT</small></div>
+
+ <div class="navlabel">MAIN MENU</div>
+ <button class="nav active" data-page="home"><span class="ico">⌂</span> Dashboard</button>
+ <button class="nav" data-page="launcher"><span class="ico">▶</span> Game Launcher</button>
+ <button class="nav" data-page="mods"><span class="ico">⚙</span> Mod Menu</button>
+ <button class="nav" data-page="cosmetics"><span class="ico">✦</span> Cosmetics</button>
+ <button class="nav" data-page="market"><span class="ico">▣</span> Marketplace</button>
+ <button class="nav" data-page="servers"><span class="ico">🌐</span> Servers</button>
+
+ <div class="navlabel">ACCOUNT</div>
+ <button class="nav" data-page="subscriptions"><span class="ico">♛</span> Subscriptions</button>
+ <button class="nav" data-page="profile"><span class="ico">◉</span> My Profile</button>
+ <button class="nav" data-page="rewards"><span class="ico">🎁</span> Rewards</button>
+ <button class="nav" data-page="friends"><span class="ico">♧</span> Friends</button>
+
+ <div class="navlabel">COMMUNITY</div>
+ <button class="nav" data-page="feedback"><span class="ico">✉</span> Feedback</button>
+ <button class="nav" data-page="updates"><span class="ico">◷</span> Changelog</button>
+ <button class="nav" data-page="support"><span class="ico">?</span> Help & Support</button>
+
+ <div class="sidebar-bottom">
+  <button class="nav" data-page="settings"><span class="ico">⚙</span> Settings</button>
+  <button class="nav" data-page="admin"><span class="ico">♜</span> Admin Panel</button>
+ </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div class="top-left">
+  <button class="topbtn mobile-menu" onclick="toggleSidebar()">☰</button>
+  <div class="top-title" id="pageTitle">Dashboard</div>
+ </div>
+ <div class="top-right">
+  <button class="topbtn" onclick="showPage('updates')">🔔</button>
+  <button class="topbtn" onclick="toggleTheme()">◐</button>
+  <div class="avatar" id="avatar">M</div>
+ </div>
 </header>
 
-<div class="container">
+<div class="content">
 
-<!-- HOME -->
-<div id="home" class="page active">
- <div class="welcome">WELCOME TO MINEX CLIENT</div>
- <div class="sub">Your Minecraft experience. Reimagined.</div>
-
+<!-- DASHBOARD -->
+<section class="page active" id="home">
+ <div class="row">
+  <div><div class="heading">Welcome to MineX 👋</div>
+  <p class="subtitle">Your gaming universe starts here.</p></div>
+  <span class="pill">CLIENT VERSION 2.0</span>
+ </div>
  <div class="hero">
-  <div class="tag">NEXT GENERATION MINECRAFT CLIENT</div>
-  <h1>PLAY WITHOUT<br>LIMITS.</h1>
-  <p>Discover a new way to play Minecraft with custom cosmetics, performance mods and a personalized gaming experience.</p>
-  <button onclick="show('mods')">EXPLORE CLIENT →</button>
+  <div class="hero-tag">THE NEXT LEVEL OF MINECRAFT</div>
+  <h1>PLAY YOUR<br>OWN WAY.</h1>
+  <p>Discover custom cosmetics, powerful client-side mods, exclusive rewards and a personalized Minecraft experience.</p>
+  <button class="btn" onclick="showPage('launcher')">OPEN LAUNCHER →</button>
+  <button class="btn secondary" onclick="showPage('subscriptions')">EXPLORE VIP</button>
  </div>
-
- <div class="section">
-  <h2>CLIENT FEATURES</h2>
-  <div class="grid">
-   <div class="card"><div class="icon">⚡</div><h3>Performance</h3><p>Optimize your Minecraft experience.</p></div>
-   <div class="card"><div class="icon">🎨</div><h3>Cosmetics</h3><p>Customize your character with exclusive cosmetics.</p></div>
-   <div class="card"><div class="icon">🛠️</div><h3>Mod Menu</h3><p>Control your mods and HUD settings.</p></div>
+ <div class="grid four section">
+  <div class="card"><div class="staticon">🎮</div><div class="stat">26.3</div><div class="statlabel">Target Minecraft version</div></div>
+  <div class="card"><div class="staticon">🎨</div><div class="stat">6+</div><div class="statlabel">Cosmetics previews</div></div>
+  <div class="card"><div class="staticon">⚙</div><div class="stat">16+</div><div class="statlabel">Mod settings</div></div>
+  <div class="card"><div class="staticon">♛</div><div class="stat">4</div><div class="statlabel">Membership plans</div></div>
+ </div>
+ <div class="section grid two">
+  <div class="card">
+   <div class="section-title">🚀 Quick Launch</div>
+   <p class="subtitle">Choose your Minecraft version.</p>
+   <select id="quickVersion"><option>Loading...</option></select>
+   <button class="btn full" onclick="showPage('launcher')">OPEN GAME LAUNCHER</button>
+  </div>
+  <div class="card">
+   <div class="section-title">💎 Your Membership</div>
+   <h2 id="homePlan" style="margin:15px 0">FREE MEMBER</h2>
+   <p class="subtitle">Unlock more customization and exclusive features.</p>
+   <button class="btn" onclick="showPage('subscriptions')">VIEW PLANS</button>
   </div>
  </div>
-
- <div class="section">
-  <h2>GAME LAUNCHER</h2>
-  <div class="playbox">
-   <div>
-    <h3>Minecraft Java Edition</h3>
-    <p class="sub">Select your game version</p>
-    <select id="version">
-     <option>1.8.9</option>
-     <option>1.20.1</option>
-     <option>1.21.4</option>
-     <option>1.21.5</option>
-    </select>
-   </div>
-   <button class="play" onclick="alert('This is a UI demo. Connect the desktop launcher to start Minecraft.')">▶ PLAY</button>
-  </div>
+ <div class="section card">
+  <div class="section-title">📢 Latest Announcement</div>
+  <p id="homeAnnouncement" class="subtitle">Welcome to the new MineX Client experience!</p>
  </div>
-</div>
+</section>
+
+<!-- LAUNCHER -->
+<section class="page" id="launcher">
+ <div class="heading">Game Launcher</div>
+ <p class="subtitle">Select an official Minecraft Java release.</p>
+ <div class="card section">
+  <div class="row"><h3>Minecraft Java Edition</h3><span class="pill" id="versionBadge">Loading versions</span></div>
+  <label>GAME VERSION</label>
+  <select id="versionSelect"><option>Loading official versions...</option></select>
+  <p class="subtitle" id="versionStatus">Connecting to Mojang...</p>
+  <label>MOD LOADER</label>
+  <select id="loader"><option>Vanilla</option><option>Fabric</option><option>Forge</option><option>Quilt</option></select>
+  <label>RAM ALLOCATION</label>
+  <select id="ram"><option>2 GB</option><option selected>4 GB</option><option>6 GB</option><option>8 GB</option><option>12 GB</option></select>
+  <button class="btn full" onclick="launch()">▶ PLAY MINECRAFT</button>
+  <div class="notice" style="margin-top:16px">The website can select versions but cannot install or launch Minecraft. A desktop launcher and compatible mod-loader installation system are required.</div>
+ </div>
+</section>
 
 <!-- MODS -->
-<div id="mods" class="page">
- <div class="welcome">MOD MENU</div>
- <p class="sub">Customize your gameplay experience.</p>
- <div class="card section">
-  <div id="modlist"></div>
- </div>
-</div>
+<section class="page" id="mods">
+ <div class="heading">Mod Menu</div><p class="subtitle">Customize your client settings.</p>
+ <div class="card section"><div id="modList"></div></div>
+ <p class="subtitle" style="margin-top:15px">These switches save your UI preferences. Real Minecraft functionality requires compatible installed mods.</p>
+</section>
 
 <!-- COSMETICS -->
-<div id="cosmetics" class="page">
- <div class="welcome">COSMETICS SHOP</div>
- <p class="sub">Make your character unique.</p>
- <div class="grid">
-  <div class="card cosmetic"><div class="icon">🪽</div><h3>Angel Wings</h3><p>Custom wings</p><button onclick="equip('Angel Wings')">EQUIP</button></div>
-  <div class="card cosmetic"><div class="icon">🦋</div><h3>Butterfly Cape</h3><p>Premium cape</p><button onclick="equip('Butterfly Cape')">EQUIP</button></div>
-  <div class="card cosmetic"><div class="icon">👑</div><h3>Royal Crown</h3><p>Legendary hat</p><button onclick="equip('Royal Crown')">EQUIP</button></div>
-  <div class="card cosmetic"><div class="icon">✨</div><h3>Magic Aura</h3><p>Player effect</p><button onclick="equip('Magic Aura')">EQUIP</button></div>
-  <div class="card cosmetic"><div class="icon">🔥</div><h3>Fire Trail</h3><p>Custom effect</p><button onclick="equip('Fire Trail')">EQUIP</button></div>
-  <div class="card cosmetic"><div class="icon">😎</div><h3>Cool Glasses</h3><p>Custom accessory</p><button onclick="equip('Cool Glasses')">EQUIP</button></div>
+<section class="page" id="cosmetics">
+ <div class="heading">Cosmetics Collection</div><p class="subtitle">Customize your character.</p>
+ <div class="grid three section" id="cosmeticGrid">
+  <div class="card itemcard"><div class="cosimg">🪽</div><h3>Angel Wings</h3><p>Legendary cosmetic</p><button class="btn" onclick="equip('Angel Wings')">EQUIP</button></div>
+  <div class="card itemcard"><div class="cosimg">🦋</div><h3>Butterfly Cape</h3><p>Rare cosmetic</p><button class="btn" onclick="equip('Butterfly Cape')">EQUIP</button></div>
+  <div class="card itemcard"><div class="cosimg">👑</div><h3>Royal Crown</h3><p>Elite cosmetic</p><button class="btn" onclick="equip('Royal Crown')">EQUIP</button></div>
+  <div class="card itemcard"><div class="cosimg">✨</div><h3>Magic Aura</h3><p>Special effect</p><button class="btn" onclick="equip('Magic Aura')">EQUIP</button></div>
+  <div class="card itemcard"><div class="cosimg">🔥</div><h3>Fire Trail</h3><p>Epic cosmetic</p><button class="btn" onclick="equip('Fire Trail')">EQUIP</button></div>
+  <div class="card itemcard"><div class="cosimg">😎</div><h3>Cool Glasses</h3><p>Classic cosmetic</p><button class="btn" onclick="equip('Cool Glasses')">EQUIP</button></div>
  </div>
- <div class="card section"><h3>Currently equipped</h3><p id="equipped" class="sub">Nothing equipped</p></div>
-</div>
+ <div class="card section"><b>Equipped item:</b><p class="subtitle" id="equipped">Nothing equipped</p></div>
+</section>
+
+<!-- MARKETPLACE -->
+<section class="page" id="market">
+ <div class="heading">Marketplace</div><p class="subtitle">Discover community content.</p>
+ <div class="grid section">
+  <div class="card"><div class="itemicon">🎨</div><h3>Cosmetic Store</h3><p>Explore character customization.</p><button class="btn" onclick="showPage('cosmetics')">EXPLORE</button></div>
+  <div class="card"><div class="itemicon">⚙</div><h3>Mod Marketplace</h3><p>Discover supported mods.</p><button class="btn" onclick="showPage('mods')">EXPLORE</button></div>
+  <div class="card"><div class="itemicon">🧩</div><h3>Resource Packs</h3><p>Personalize your Minecraft visuals.</p><button class="btn" onclick="alert('Resource pack marketplace coming soon.')">EXPLORE</button></div>
+ </div>
+</section>
+
+<!-- SERVERS -->
+<section class="page" id="servers">
+ <div class="heading">Server Browser</div><p class="subtitle">Your favourite multiplayer destinations.</p>
+ <div class="card section">
+  <h3>Add a server</h3>
+  <label>SERVER NAME</label><input class="field" id="serverName" placeholder="My Minecraft Server">
+  <label>SERVER ADDRESS</label><input class="field" id="serverAddress" placeholder="play.example.com">
+  <button class="btn" onclick="addServer()">ADD SERVER</button>
+ </div>
+ <div id="serverList" class="feedback-list"></div>
+</section>
+
+<!-- SUBSCRIPTIONS -->
+<section class="page" id="subscriptions">
+ <div class="heading">Membership Plans</div>
+ <p class="subtitle">Choose your MineX membership.</p>
+ <div class="grid section">
+  <div class="card plan">
+   <span class="pill">STARTER</span><h3 style="margin-top:15px">FREE</h3>
+   <div class="price">₹0 <small>/ forever</small></div>
+   <ul class="features"><li>Basic client features</li><li>Basic cosmetics previews</li><li>Standard support</li><li>Community access</li></ul>
+   <button class="btn secondary full" onclick="selectPlan('FREE')">CURRENT PLAN</button>
+  </div>
+  <div class="card plan">
+   <span class="pill">POPULAR</span><h3 style="margin-top:15px">VIP</h3>
+   <div class="price">₹99 <small>/ month</small></div>
+   <ul class="features"><li>VIP cosmetic collection</li><li>Exclusive profile badge</li><li>VIP support queue</li><li>Special client themes</li></ul>
+   <button class="btn full" onclick="selectPlan('VIP')">CHOOSE VIP</button>
+  </div>
+  <div class="card plan featured">
+   <span class="pill">BEST VALUE</span><h3 style="margin-top:15px">PRO</h3>
+   <div class="price">₹199 <small>/ month</small></div>
+   <ul class="features"><li>Everything in VIP</li><li>PRO cosmetics previews</li><li>Advanced HUD presets</li><li>Exclusive profile badge</li></ul>
+   <button class="btn full" onclick="selectPlan('PRO')">CHOOSE PRO</button>
+  </div>
+  <div class="card plan">
+   <span class="pill">ULTIMATE</span><h3 style="margin-top:15px">ELITE</h3>
+   <div class="price">₹399 <small>/ month</small></div>
+   <ul class="features"><li>Everything in PRO</li><li>Elite cosmetic collection</li><li>Priority community support</li><li>Special Elite badge</li></ul>
+   <button class="btn full" onclick="selectPlan('ELITE')">CHOOSE ELITE</button>
+  </div>
+ </div>
+ <div class="notice section">Membership selection here is a demonstration only. Real paid subscriptions require a payment gateway, secure server-side payment verification, renewal and cancellation handling. No payment is collected by these buttons.</div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+ <div class="heading">My Profile</div><p class="subtitle">Personalize your player profile.</p>
+ <div class="card section">
+  <div class="avatar" style="width:70px;height:70px;font-size:28px">M</div>
+  <label>DISPLAY NAME</label><input class="field" id="displayName" placeholder="Your player name">
+  <label>ABOUT ME</label><textarea id="about" placeholder="Tell us about yourself..."></textarea>
+  <label>FAVOURITE VERSION</label><select id="favVersion"><option>1.8.9</option><option>1.20.1</option><option>1.21.x</option></select>
+  <button class="btn" onclick="saveProfile()">SAVE PROFILE</button>
+  <p id="profileMsg" class="subtitle"></p>
+ </div>
+</section>
+
+<!-- REWARDS -->
+<section class="page" id="rewards">
+ <div class="heading">Daily Rewards</div><p class="subtitle">Visit your dashboard and collect your daily reward.</p>
+ <div class="card section">
+  <div class="itemicon">🎁</div><h2>Daily Login Bonus</h2>
+  <p class="subtitle">Collect 10 demo points once per day on this browser.</p>
+  <div class="stat" id="points">0</div><p class="statlabel">DEMO POINTS</p>
+  <button class="btn" onclick="claimReward()">CLAIM DAILY REWARD</button>
+  <p id="rewardMsg" class="subtitle"></p>
+ </div>
+ <div class="notice section">Demo rewards have no monetary value and are not redeemable.</div>
+</section>
+
+<!-- FRIENDS -->
+<section class="page" id="friends">
+ <div class="heading">Friends</div><p class="subtitle">Your community connections.</p>
+ <div class="card section">
+  <h3>Add a friend</h3><input class="field" id="friendName" placeholder="Enter player username">
+  <button class="btn" onclick="addFriend()">ADD FRIEND</button>
+ </div>
+ <div id="friendList" class="feedback-list"></div>
+</section>
+
+<!-- FEEDBACK -->
+<section class="page" id="feedback">
+ <div class="heading">Feedback Centre</div>
+ <p class="subtitle">Help us improve MineX Client. We want to hear from you.</p>
+ <div class="grid two section">
+  <div class="card">
+   <h3>⭐ Rate your experience</h3>
+   <label>YOUR RATING</label>
+   <select id="rating"><option value="5">⭐⭐⭐⭐⭐ Excellent</option><option value="4">⭐⭐⭐⭐ Very good</option><option value="3">⭐⭐⭐ Good</option><option value="2">⭐⭐ Needs improvement</option><option value="1">⭐ Poor</option></select>
+   <label>FEEDBACK TYPE</label>
+   <select id="feedbackType"><option>General feedback</option><option>Bug report</option><option>Feature suggestion</option><option>Design feedback</option><option>Account issue</option></select>
+   <label>YOUR MESSAGE</label>
+   <textarea id="feedbackText" placeholder="Tell us what you think..."></textarea>
+   <button class="btn full" onclick="sendFeedback()">SUBMIT FEEDBACK</button>
+   <p id="feedbackMsg" class="subtitle"></p>
+  </div>
+  <div class="card">
+   <h3>💬 Community feedback</h3>
+   <p class="subtitle" style="margin-top:12px">Your ideas help shape future MineX releases.</p>
+   <div class="section">
+    <div class="stat">💡</div><b>Suggest a feature</b>
+    <p class="subtitle">Tell us which feature should come next.</p>
+   </div>
+   <div class="section">
+    <div class="stat">🐛</div><b>Report a bug</b>
+    <p class="subtitle">Help us identify and fix issues.</p>
+   </div>
+   <div class="section">
+    <div class="stat">❤️</div><b>Share your experience</b>
+    <p class="subtitle">Let us know what you enjoy.</p>
+   </div>
+  </div>
+ </div>
+ <div class="section"><h3>My submitted feedback</h3><div class="feedback-list" id="feedbackList"></div></div>
+</section>
+
+<!-- CHANGELOG -->
+<section class="page" id="updates">
+ <div class="heading">What's New?</div><p class="subtitle">MineX Client update history.</p>
+ <div class="card section">
+  <span class="pill">VERSION 2.0</span><h3 style="margin-top:15px">The Ultimate Update</h3>
+  <p class="subtitle">New dashboard, membership interface, feedback centre, cosmetic shop and themes.</p>
+ </div>
+ <div class="card section">
+  <span class="pill">VERSION 1.0</span><h3 style="margin-top:15px">Initial Release</h3>
+  <p class="subtitle">Original launcher dashboard, mod menu and cosmetic previews.</p>
+ </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="support">
+ <div class="heading">Help & Support</div><p class="subtitle">Find answers to common questions.</p>
+ <div class="card section">
+  <h3>How do I install Minecraft?</h3><p class="subtitle">The current website is an interface prototype. A desktop launcher is required to install and start the game.</p>
+ </div>
+ <div class="card section">
+  <h3>Are cosmetics visible to everyone?</h3><p class="subtitle">Custom MineX cosmetics require compatible client-side support. Other players need compatible support to see them.</p>
+ </div>
+ <div class="card section">
+  <h3>How do subscriptions work?</h3><p class="subtitle">The current membership page is a demo. Real subscriptions require payment integration and a backend.</p>
+ </div>
+ <div class="card section">
+  <h3>Where can I send suggestions?</h3><p class="subtitle">Use the Feedback Centre in the sidebar.</p><button class="btn" onclick="showPage('feedback')">SEND FEEDBACK</button>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <div class="heading">Settings</div><p class="subtitle">Personalize your MineX experience.</p>
+ <div class="card section">
+  <h3>Appearance</h3>
+  <label>THEME</label>
+  <select id="themeSelect" onchange="setTheme(this.value)"><option value="dark">Dark Neon</option><option value="light">Light</option></select>
+  <label>ACCENT COLOUR</label>
+  <select id="accentSelect" onchange="setAccent(this.value)">
+   <option value="#a855f7">Purple</option><option value="#268bff">Blue</option><option value="#00c99a">Green</option><option value="#ff477e">Pink</option><option value="#ff8a27">Orange</option>
+  </select>
+ </div>
+ <div class="card section">
+  <h3>Preferences</h3>
+  <div class="modrow"><span>Desktop notifications</span><input class="toggle" type="checkbox" checked></div>
+  <div class="modrow"><span>Animations</span><input class="toggle" type="checkbox" checked></div>
+  <div class="modrow"><span>Compact layout</span><input class="toggle" type="checkbox"></div>
+ </div>
+ <button class="btn danger section" onclick="resetData()">RESET LOCAL DEMO DATA</button>
+</section>
 
 <!-- ADMIN -->
-<div id="admin" class="page">
- <div class="welcome">ADMIN DASHBOARD</div>
- <p class="sub">Launcher management interface demo.</p>
- <div class="card section">
-  <h3>Admin Login</h3>
-  <input type="text" id="adminUser" placeholder="Admin username">
-  <input type="password" id="adminPass" placeholder="Admin password">
-  <button onclick="login()">LOGIN</button>
-  <p id="loginMsg" class="sub"></p>
+<section class="page" id="admin">
+ <div class="heading">Admin Control Centre</div><p class="subtitle">Demo administration interface.</p>
+ <div class="card section" id="adminLogin">
+  <h3>Administrator Login</h3>
+  <label>USERNAME</label><input class="field" id="adminUser" placeholder="Username">
+  <label>PASSWORD</label><input class="field" type="password" id="adminPass" placeholder="Password">
+  <button class="btn" onclick="adminSignIn()">LOGIN</button>
+  <p class="subtitle" id="adminMsg"></p>
  </div>
  <div id="adminPanel" style="display:none">
-  <div class="grid">
-   <div class="card"><h3>👥 Users</h3><h2>0</h2><p>Demo statistic</p></div>
-   <div class="card"><h3>🎮 Versions</h3><h2>4</h2><p>Listed versions</p></div>
-   <div class="card"><h3>🎨 Cosmetics</h3><h2>6</h2><p>Demo cosmetics</p></div>
+  <div class="grid four section">
+   <div class="card"><div class="stat">—</div><p class="statlabel">Registered users</p></div>
+   <div class="card"><div class="stat">—</div><p class="statlabel">Active subscriptions</p></div>
+   <div class="card"><div class="stat">—</div><p class="statlabel">Feedback count</p></div>
+   <div class="card"><div class="stat">—</div><p class="statlabel">Downloads</p></div>
   </div>
   <div class="card section">
-   <h3>Launcher Announcement</h3>
-   <input type="text" id="announcement" placeholder="Write announcement">
-   <button onclick="announce()">PUBLISH</button>
-   <p id="announcementResult" class="sub"></p>
+   <h3>Publish announcement</h3>
+   <textarea id="adminAnnouncement" placeholder="Write an announcement for the dashboard"></textarea>
+   <button class="btn" onclick="publishAnnouncement()">PUBLISH</button>
   </div>
+  <div class="card section">
+   <h3>Feedback received on this browser</h3>
+   <div id="adminFeedback"></div>
+  </div>
+  <button class="btn danger" onclick="adminSignOut()">LOG OUT</button>
  </div>
-</div>
+ <div class="notice section">Demo admin login is not secure. The admin interface is not connected to a server. Do not put real user accounts, payment information or confidential controls here.</div>
+</section>
 
 </div>
-<footer>MINEX CLIENT © 2026 · UNOFFICIAL COMMUNITY PROJECT</footer>
+<footer>MINEX CLIENT © 2026 · COMMUNITY GAMING PLATFORM · NOT AFFILIATED WITH MOJANG OR MICROSOFT</footer>
+</main>
+</div>
 
 <script>
-function show(id){
+// SIMPLE LOCAL STORAGE HELPERS
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+// NAVIGATION
+function showPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add('active');
+ const nav=document.querySelector('.nav[data-page="'+id+'"]');
+ if(nav)nav.classList.add('active');
+ document.getElementById('pageTitle').textContent=nav?nav.textContent.trim():id;
+ document.getElementById('sidebar').classList.remove('open');
+ if(id==='admin')renderAdminFeedback();
 }
-
-const mods=[
-"Toggle Sprint","Keystrokes","CPS Counter","FPS Display",
-"Coordinates HUD","Armor Status","Zoom","Motion Blur",
-"Time Changer","Crosshair Editor","Scoreboard HUD","Potion Effects"
-];
-
-const modlist=document.getElementById('modlist');
-mods.forEach((mod,i)=>{
- let row=document.createElement('div');
- row.className='modrow';
- let label=document.createElement('span');
- label.textContent=mod;
- let checkbox=document.createElement('input');
- checkbox.type='checkbox';
- checkbox.id='mod'+i;
- checkbox.addEventListener('change',()=>{
-  console.log(mod,checkbox.checked);
- });
- row.append(label,checkbox);
- modlist.appendChild(row);
+document.querySelectorAll('.nav[data-page]').forEach(n=>{
+ n.addEventListener('click',()=>showPage(n.dataset.page));
 });
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
 
-function equip(name){
- document.getElementById('equipped').textContent=name;
- alert(name+' selected! This is a cosmetic UI preview.');
+// THEME
+function setTheme(t){
+ document.body.classList.toggle('light',t==='light');
+ put('mxTheme',t);
+ document.getElementById('themeSelect').value=t;
 }
+function toggleTheme(){
+ setTheme(document.body.classList.contains('light')?'dark':'light');
+}
+function setAccent(c){
+ document.documentElement.style.setProperty('--accent',c);
+ document.documentElement.style.setProperty('--accent2',c);
+ document.documentElement.style.setProperty('--glow',c+'33');
+ put('mxAccent',c);
+}
+setTheme(get('mxTheme','dark'));
+setAccent(get('mxAccent','#a855f7'));
 
-// DEMO LOGIN ONLY — NOT SECURE AUTHENTICATION
-function login(){
- const u=document.getElementById('adminUser').value;
- const p=document.getElementById('adminPass').value;
- if(u==='admin' && p==='minex123'){
-  document.getElementById('adminPanel').style.display='block';
-  document.getElementById('loginMsg').textContent='Demo login successful.';
- }else{
-  document.getElementById('loginMsg').textContent='Invalid demo credentials.';
+// VERSION LIST
+async function loadVersions(){
+ const ids=['versionSelect','quickVersion'];
+ const status=document.getElementById('versionStatus');
+ try{
+  const res=await fetch('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
+  if(!res.ok)throw Error('Could not load');
+  const data=await res.json();
+  const releases=data.versions.filter(v=>v.type==='release');
+  ids.forEach(id=>{
+   const el=document.getElementById(id);
+   el.innerHTML='';
+   releases.forEach(v=>{
+    const o=document.createElement('option');
+    o.value=v.id;o.textContent='Minecraft '+v.id;
+    el.appendChild(o);
+   });
+   if(releases.some(v=>v.id==='26.3'))el.value='26.3';
+  });
+  document.getElementById('versionBadge').textContent=releases.length+' releases';
+  status.textContent=releases.length+' official stable releases loaded.';
+ }catch(e){
+  ids.forEach(id=>document.getElementById(id).innerHTML='<option>Version list unavailable</option>');
+  status.textContent='Could not fetch Mojang version list. Check your internet connection.';
  }
 }
+loadVersions();
+function launch(){
+ alert('Selected '+document.getElementById('versionSelect').value+'. This website does not launch Minecraft yet. A desktop launcher is needed.');
+}
 
-function announce(){
- const value=document.getElementById('announcement').value;
- document.getElementById('announcementResult').textContent=
- value?'Demo announcement: '+value:'Enter an announcement first.';
+// MOD MENU
+const mods=['Toggle Sprint','Keystrokes','CPS Counter','FPS Display','Coordinates HUD','Armor Status','Zoom','Motion Blur','Time Changer','Crosshair Editor','Scoreboard HUD','Potion Effects','Toggle Sneak','Block Overlay','Reach Display','Perspective'];
+const modList=document.getElementById('modList');
+mods.forEach((m,i)=>{
+ const row=document.createElement('div');row.className='modrow';
+ const name=document.createElement('span');name.textContent=m;
+ const check=document.createElement('input');check.type='checkbox';check.className='toggle';
+ check.checked=get('mxmod'+i,false);
+ check.addEventListener('change',()=>put('mxmod'+i,check.checked));
+ row.append(name,check);modList.appendChild(row);
+});
+
+// COSMETICS
+function equip(name){
+ put('mxEquipped',name);
+ document.getElementById('equipped').textContent=name;
+ alert(name+' selected in your local preview.');
+}
+document.getElementById('equipped').textContent=get('mxEquipped','Nothing equipped');
+
+// SUBSCRIPTIONS
+function selectPlan(plan){
+ if(plan==='FREE'){
+  put('mxPlan','FREE');updatePlan();alert('Free plan selected.');return;
+ }
+ alert('You selected '+plan+'. Payment is not enabled yet. A secure payment gateway and server verification must be connected before membership can be activated.');
+}
+function updatePlan(){
+ const plan=get('mxPlan','FREE');
+ document.getElementById('homePlan').textContent=plan+' MEMBER';
+}
+updatePlan();
+
+// PROFILE
+function saveProfile(){
+ const name=document.getElementById('displayName').value.trim();
+ const about=document.getElementById('about').value;
+ put('mxProfile',{name,about});
+ document.getElementById('profileMsg').textContent='Profile saved on this browser.';
+ if(name){document.getElementById('avatar').textContent=name[0].toUpperCase();}
+}
+const savedProfile=get('mxProfile',{});
+document.getElementById('displayName').value=savedProfile.name||'';
+document.getElementById('about').value=savedProfile.about||'';
+if(savedProfile.name)document.getElementById('avatar').textContent=savedProfile.name[0].toUpperCase();
+
+// REWARDS
+function claimReward(){
+ const today=new Date().toDateString();
+ if(get('mxRewardDay','')===today){
+  document.getElementById('rewardMsg').textContent='You already collected today’s reward.';
+  return;
+ }
+ put('mxRewardDay',today);
+ put('mxPoints',get('mxPoints',0)+10);
+ document.getElementById('points').textContent=get('mxPoints',0);
+ document.getElementById('rewardMsg').textContent='+10 demo points collected!';
+}
+document.getElementById('points').textContent=get('mxPoints',0);
+
+// FRIENDS
+function renderFriends(){
+ const list=get('mxFriends',[]);
+ const box=document.getElementById('friendList');box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="empty">No friends added yet.</div>';return;}
+ list.forEach(name=>{
+  const div=document.createElement('div');div.className='feedback-entry';
+  div.textContent='👤 '+name;box.appendChild(div);
+ });
+}
+function addFriend(){
+ const name=document.getElementById('friendName').value.trim();
+ if(!name)return;
+ const list=get('mxFriends',[]);
+ if(list.includes(name)){alert('Already added.');return;}
+ list.push(name);put('mxFriends',list);
+ document.getElementById('friendName').value='';renderFriends();
+}
+renderFriends();
+
+// SERVER LIST
+function addServer(){
+ const name=document.getElementById('serverName').value.trim();
+ const address=document.getElementById('serverAddress').value.trim();
+ if(!name||!address){alert('Enter server name and address.');return;}
+ const list=get('mxServers',[]);list.push({name,address});put('mxServers',list);
+ document.getElementById('serverName').value='';
+ document.getElementById('serverAddress').value='';
+ renderServers();
+}
+function renderServers(){
+ const list=get('mxServers',[]);
+ const box=document.getElementById('serverList');box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="empty">No saved servers yet.</div>';return;}
+ list.forEach(s=>{
+  const div=document.createElement('div');div.className='feedback-entry';
+  const title=document.createElement('b');title.textContent=s.name;
+  const address=document.createElement('p');address.textContent=s.address;
+  div.append(title,address);box.appendChild(div);
+ });
+}
+renderServers();
+
+// FEEDBACK
+function sendFeedback(){
+ const message=document.getElementById('feedbackText').value.trim();
+ if(!message){alert('Please enter your feedback.');return;}
+ const entry={
+  rating:document.getElementById('rating').value,
+  type:document.getElementById('feedbackType').value,
+  message,date:new Date().toLocaleString()
+ };
+ const list=get('mxFeedback',[]);list.unshift(entry);put('mxFeedback',list);
+ document.getElementById('feedbackText').value='';
+ document.getElementById('feedbackMsg').textContent='Feedback saved locally. Thank you!';
+ renderFeedback();renderAdminFeedback();
+}
+function renderFeedback(){
+ const list=get('mxFeedback',[]);
+ const box=document.getElementById('feedbackList');box.innerHTML='';
+ if(!list.length){box.innerHTML='<div class="empty">You haven't submitted feedback yet.</div>';return;}
+ list.forEach(f=>{
+  const div=document.createElement('div');div.className='feedback-entry';
+  const title=document.createElement('b');title.textContent='⭐ '+f.rating+'/5 · '+f.type;
+  const msg=document.createElement('p');msg.textContent=f.message;
+  const date=document.createElement('p');date.textContent=f.date;
+  div.append(title,msg,date);box.appendChild(div);
+ });
+}
+renderFeedback();
+
+// ANNOUNCEMENTS
+function publishAnnouncement(){
+ const msg=document.getElementById('adminAnnouncement').value.trim();
+ if(!msg)return;
+ put('mxAnnouncement',msg);
+ updateAnnouncement();
+ alert('Announcement saved locally in this browser.');
+}
+function updateAnnouncement(){
+ document.getElementById('homeAnnouncement').textContent=get('mxAnnouncement','Welcome to the new MineX Client experience!');
+}
+updateAnnouncement();
+
+// ADMIN DEMO
+function adminSignIn(){
+ const u=document.getElementById('adminUser').value;
+ const p=document.getElementById('adminPass').value;
+ if(u==='admin'&&p==='minex123'){
+  document.getElementById('adminPanel').style.display='block';
+  document.getElementById('adminMsg').textContent='Demo session opened.';
+  renderAdminFeedback();
+ }else{
+  document.getElementById('adminMsg').textContent='Invalid demo credentials.';
+ }
+}
+function adminSignOut(){
+ document.getElementById('adminPanel').style.display='none';
+ document.getElementById('adminPass').value='';
+}
+function renderAdminFeedback(){
+ const box=document.getElementById('adminFeedback');if(!box)return;
+ box.innerHTML='';
+ const list=get('mxFeedback',[]);
+ if(!list.length){box.textContent='No feedback submitted on this browser.';return;}
+ list.forEach(f=>{
+  const div=document.createElement('div');div.className='feedback-entry';
+  const t=document.createElement('b');t.textContent=f.type+' · '+f.rating+'/5';
+  const p=document.createElement('p');p.textContent=f.message;
+  div.append(t,p);box.appendChild(div);
+ });
+}
+
+// RESET
+function resetData(){
+ if(!confirm('Reset local MineX demo preferences and data?'))return;
+ ['mxPlan','mxEquipped','mxPoints','mxRewardDay','mxProfile','mxFriends','mxServers','mxFeedback','mxAnnouncement'].forEach(k=>localStorage.removeItem(k));
+ location.reload();
 }
 </script>
 </body>
 </html>
-
