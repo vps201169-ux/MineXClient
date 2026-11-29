@@ -1,1 +1,260 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MineX Client</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:#080812;color:white;font-family:Poppins,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 75% 15%,#7515a52c,transparent 35%),
+ radial-gradient(circle at 15% 80%,#1535b72c,transparent 40%);
+ z-index:-1
+}
+header{
+ height:75px;display:flex;align-items:center;justify-content:space-between;
+ padding:0 6%;border-bottom:1px solid #ffffff12;
+ background:#090913dc;position:sticky;top:0;z-index:10;
+ backdrop-filter:blur(20px)
+}
+.logo{font:800 23px Orbitron;color:#bd72ff}
+.logo span{color:white}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:13px;cursor:pointer}
+nav a:hover{color:#d49aff}
+.profile{background:#171526;padding:10px 17px;border-radius:12px;font-size:12px}
+.container{max-width:1200px;margin:auto;padding:40px 25px}
+.welcome{font:600 26px Orbitron}
+.sub{color:#888;font-size:13px;margin-top:10px}
+.hero{
+ margin-top:30px;border:1px solid #ffffff18;border-radius:24px;
+ min-height:300px;padding:45px;
+ background:linear-gradient(110deg,#25113e,#101329 65%,#17102c);
+ position:relative;overflow:hidden;
+}
+.hero:after{content:"✦";position:absolute;right:10%;top:10px;
+ font-size:200px;color:#ffffff09}
+.tag{color:#d39aff;font-size:11px;letter-spacing:3px}
+.hero h1{font:800 42px Orbitron;margin:18px 0}
+.hero p{color:#aaa;font-size:13px;max-width:450px}
+button{
+ cursor:pointer;border:0;border-radius:10px;padding:13px 23px;
+ background:linear-gradient(100deg,#8d36e9,#bd58ff);
+ color:white;font-weight:600;margin-top:22px;
+}
+button:hover{filter:brightness(1.2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.card{
+ background:#12121f;border:1px solid #ffffff12;border-radius:17px;
+ padding:23px;transition:.2s
+}
+.card:hover{border-color:#a855f766;transform:translateY(-3px)}
+.icon{font-size:28px;margin-bottom:15px}
+.card h3{font-size:15px;margin-bottom:8px}
+.card p{font-size:12px;color:#888;line-height:1.7}
+.section{margin-top:45px}
+.section h2{font:600 19px Orbitron}
+.section small{color:#777}
+.playbox{
+ margin-top:25px;background:#11111e;border:1px solid #ffffff15;
+ border-radius:18px;padding:25px;display:flex;justify-content:space-between;
+ align-items:center;gap:20px;flex-wrap:wrap
+}
+.playbox select,.field{
+ background:#1b1b2b;border:1px solid #333044;color:white;
+ padding:12px;border-radius:9px
+}
+.play{font:700 15px Orbitron;padding:16px 45px}
+.page{display:none}
+.page.active{display:block}
+.cosmetic{
+ text-align:center;min-height:170px;display:flex;flex-direction:column;
+ justify-content:center;align-items:center
+}
+.cosmetic .icon{font-size:42px}
+.modrow{
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #ffffff12;padding:16px 0;font-size:13px
+}
+input[type=checkbox]{accent-color:#b15aff;width:18px;height:18px}
+input[type=text],input[type=password]{
+ width:100%;background:#1b1b2b;color:white;padding:12px;
+ border:1px solid #353044;border-radius:9px;margin:10px 0
+}
+footer{text-align:center;color:#555;padding:40px;font-size:11px}
+@media(max-width:700px){
+ nav{gap:10px}nav a{font-size:10px}
+ .grid{grid-template-columns:1fr 1fr}
+ .hero{padding:28px}.hero h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MINE<span>X</span></div>
+ <nav>
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('mods')">Mods</a>
+  <a onclick="show('cosmetics')">Cosmetics</a>
+  <a onclick="show('admin')">Admin</a>
+ </nav>
+ <div class="profile">👤 PLAYER</div>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="page active">
+ <div class="welcome">WELCOME TO MINEX CLIENT</div>
+ <div class="sub">Your Minecraft experience. Reimagined.</div>
+
+ <div class="hero">
+  <div class="tag">NEXT GENERATION MINECRAFT CLIENT</div>
+  <h1>PLAY WITHOUT<br>LIMITS.</h1>
+  <p>Discover a new way to play Minecraft with custom cosmetics, performance mods and a personalized gaming experience.</p>
+  <button onclick="show('mods')">EXPLORE CLIENT →</button>
+ </div>
+
+ <div class="section">
+  <h2>CLIENT FEATURES</h2>
+  <div class="grid">
+   <div class="card"><div class="icon">⚡</div><h3>Performance</h3><p>Optimize your Minecraft experience.</p></div>
+   <div class="card"><div class="icon">🎨</div><h3>Cosmetics</h3><p>Customize your character with exclusive cosmetics.</p></div>
+   <div class="card"><div class="icon">🛠️</div><h3>Mod Menu</h3><p>Control your mods and HUD settings.</p></div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h2>GAME LAUNCHER</h2>
+  <div class="playbox">
+   <div>
+    <h3>Minecraft Java Edition</h3>
+    <p class="sub">Select your game version</p>
+    <select id="version">
+     <option>1.8.9</option>
+     <option>1.20.1</option>
+     <option>1.21.4</option>
+     <option>1.21.5</option>
+    </select>
+   </div>
+   <button class="play" onclick="alert('This is a UI demo. Connect the desktop launcher to start Minecraft.')">▶ PLAY</button>
+  </div>
+ </div>
+</div>
+
+<!-- MODS -->
+<div id="mods" class="page">
+ <div class="welcome">MOD MENU</div>
+ <p class="sub">Customize your gameplay experience.</p>
+ <div class="card section">
+  <div id="modlist"></div>
+ </div>
+</div>
+
+<!-- COSMETICS -->
+<div id="cosmetics" class="page">
+ <div class="welcome">COSMETICS SHOP</div>
+ <p class="sub">Make your character unique.</p>
+ <div class="grid">
+  <div class="card cosmetic"><div class="icon">🪽</div><h3>Angel Wings</h3><p>Custom wings</p><button onclick="equip('Angel Wings')">EQUIP</button></div>
+  <div class="card cosmetic"><div class="icon">🦋</div><h3>Butterfly Cape</h3><p>Premium cape</p><button onclick="equip('Butterfly Cape')">EQUIP</button></div>
+  <div class="card cosmetic"><div class="icon">👑</div><h3>Royal Crown</h3><p>Legendary hat</p><button onclick="equip('Royal Crown')">EQUIP</button></div>
+  <div class="card cosmetic"><div class="icon">✨</div><h3>Magic Aura</h3><p>Player effect</p><button onclick="equip('Magic Aura')">EQUIP</button></div>
+  <div class="card cosmetic"><div class="icon">🔥</div><h3>Fire Trail</h3><p>Custom effect</p><button onclick="equip('Fire Trail')">EQUIP</button></div>
+  <div class="card cosmetic"><div class="icon">😎</div><h3>Cool Glasses</h3><p>Custom accessory</p><button onclick="equip('Cool Glasses')">EQUIP</button></div>
+ </div>
+ <div class="card section"><h3>Currently equipped</h3><p id="equipped" class="sub">Nothing equipped</p></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+ <div class="welcome">ADMIN DASHBOARD</div>
+ <p class="sub">Launcher management interface demo.</p>
+ <div class="card section">
+  <h3>Admin Login</h3>
+  <input type="text" id="adminUser" placeholder="Admin username">
+  <input type="password" id="adminPass" placeholder="Admin password">
+  <button onclick="login()">LOGIN</button>
+  <p id="loginMsg" class="sub"></p>
+ </div>
+ <div id="adminPanel" style="display:none">
+  <div class="grid">
+   <div class="card"><h3>👥 Users</h3><h2>0</h2><p>Demo statistic</p></div>
+   <div class="card"><h3>🎮 Versions</h3><h2>4</h2><p>Listed versions</p></div>
+   <div class="card"><h3>🎨 Cosmetics</h3><h2>6</h2><p>Demo cosmetics</p></div>
+  </div>
+  <div class="card section">
+   <h3>Launcher Announcement</h3>
+   <input type="text" id="announcement" placeholder="Write announcement">
+   <button onclick="announce()">PUBLISH</button>
+   <p id="announcementResult" class="sub"></p>
+  </div>
+ </div>
+</div>
+
+</div>
+<footer>MINEX CLIENT © 2026 · UNOFFICIAL COMMUNITY PROJECT</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+const mods=[
+"Toggle Sprint","Keystrokes","CPS Counter","FPS Display",
+"Coordinates HUD","Armor Status","Zoom","Motion Blur",
+"Time Changer","Crosshair Editor","Scoreboard HUD","Potion Effects"
+];
+
+const modlist=document.getElementById('modlist');
+mods.forEach((mod,i)=>{
+ let row=document.createElement('div');
+ row.className='modrow';
+ let label=document.createElement('span');
+ label.textContent=mod;
+ let checkbox=document.createElement('input');
+ checkbox.type='checkbox';
+ checkbox.id='mod'+i;
+ checkbox.addEventListener('change',()=>{
+  console.log(mod,checkbox.checked);
+ });
+ row.append(label,checkbox);
+ modlist.appendChild(row);
+});
+
+function equip(name){
+ document.getElementById('equipped').textContent=name;
+ alert(name+' selected! This is a cosmetic UI preview.');
+}
+
+// DEMO LOGIN ONLY — NOT SECURE AUTHENTICATION
+function login(){
+ const u=document.getElementById('adminUser').value;
+ const p=document.getElementById('adminPass').value;
+ if(u==='admin' && p==='minex123'){
+  document.getElementById('adminPanel').style.display='block';
+  document.getElementById('loginMsg').textContent='Demo login successful.';
+ }else{
+  document.getElementById('loginMsg').textContent='Invalid demo credentials.';
+ }
+}
+
+function announce(){
+ const value=document.getElementById('announcement').value;
+ document.getElementById('announcementResult').textContent=
+ value?'Demo announcement: '+value:'Enter an announcement first.';
+}
+</script>
+</body>
+</html>
+
